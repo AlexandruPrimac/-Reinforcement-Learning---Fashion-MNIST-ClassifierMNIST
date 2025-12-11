@@ -1,4 +1,11 @@
-environment: "CartPole-v1"
-algorithm: "DQN"
-timesteps: 200000
+environment: "LunarLander-v3"
+algorithm: "PPO"
+timesteps: 300000
 checkpoint_freq: 10000
+num_trials: 3
+
+reward_weights:
+  landing_bonus: 100
+  crash_penalty: -100
+  fuel_penalty: -0.3
+  stability_bonus: 0.5

@@ -1,5 +1,5 @@
-environment: "CartPole-v1"
+environment: "LunarLander-v3"
 algorithm: "DQN"
-timesteps: 200000
+timesteps: 300000
 checkpoint_freq: 10000
 num_trials: 3

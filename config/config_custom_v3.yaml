@@ -1,0 +1,12 @@
+environment: "LunarLander-v3"
+algorithm: "DQN"
+timesteps: 300000
+checkpoint_freq: 10000
+num_trials: 3
+
+# Custom reward v3 - Minimal modifications (focus on stability only)
+reward_weights:
+  landing_bonus: 0       # Don't interfere with default
+  crash_penalty: 0       # Don't interfere with default
+  fuel_penalty: 0        # Don't interfere with default
+  stability_bonus: 1.0   # Only reward stability
