@@ -2,56 +2,111 @@ import gymnasium as gym
 from stable_baselines3 import DQN, PPO
 import os
 import time
+import sys
 
 
-def watch_agent(model_path, env_id="LunarLander-v3", episodes=5, render_mode="human"):
+def diagnose_agent(model_path, env_id="LunarLander-v3", episodes=3, delay=0.02):
     """
-    Watch a trained agent play LunarLander with visual rendering.
+    Run multiple episodes with live step-by-step stats and per-episode diagnosis.
     """
 
-    # Determine algorithm from path
+    # Load model
     if "PPO" in model_path.upper():
         model = PPO.load(model_path)
-        algo_name = "PPO"
+        algo = "PPO"
     else:
         model = DQN.load(model_path)
-        algo_name = "DQN"
+        algo = "DQN"
 
-    print(f"Loaded {algo_name} model")
+    print(f"\nLoaded {algo} model from: {model_path}")
+    env = gym.make(env_id, render_mode="human")
 
-    # Create environment with rendering
-    env = gym.make(env_id, render_mode=render_mode)
-
-    print(f"\nWatching {algo_name} agent play {env_id}")
+    print("\n" + "=" * 80)
+    print("LUNARLANDER DIAGNOSTIC VISUALIZER")
+    print("=" * 80)
+    print(f"Algorithm: {algo}")
     print(f"Episodes: {episodes}")
-    print("Close the window or press Ctrl+C to stop\n")
+    print("Press Ctrl+C to stop early\n")
 
-    for episode in range(episodes):
-        obs, info = env.reset()
-        done = False
-        truncated = False
-        total_reward = 0
-        steps = 0
+    action_names = {0: "Nothing", 1: "Left", 2: "Main", 3: "Right"}
 
-        print(f"Episode {episode + 1}/{episodes}")
+    try:
+        for ep in range(1, episodes + 1):
+            obs, info = env.reset()
+            done = False
+            truncated = False
+            total_reward = 0.0
+            steps = 0
+            action_counts = {a: 0 for a in action_names}
 
-        while not (done or truncated):
-            action, _ = model.predict(obs, deterministic=True)
-            obs, reward, done, truncated, info = env.step(action)
+            print("\n" + "-" * 80)
+            print(f"EPISODE {ep}/{episodes}")
+            print("-" * 80)
 
-            total_reward += reward
-            steps += 1
-            time.sleep(0.01)  # slow down for visibility
+            while not (done or truncated):
+                action, _ = model.predict(obs, deterministic=True)
+                action = int(action)
+                action_counts[action] += 1
 
-        print(f"  Total Reward: {total_reward:.2f}, Steps: {steps}")
-        time.sleep(1)
+                obs, reward, done, truncated, info = env.step(action)
+                total_reward += reward
+                steps += 1
+
+                # Live per-step UI
+                sys.stdout.write(
+                    f"\rStep {steps:4d} | "
+                    f"R: {total_reward:8.2f} | "
+                    f"x={obs[0]:5.2f} y={obs[1]:5.2f} | "
+                    f"vx={obs[2]:5.2f} vy={obs[3]:5.2f} | "
+                    f"a={obs[4]:5.2f} av={obs[5]:5.2f} | "
+                    f"legs={int(obs[6])},{int(obs[7])} | "
+                    f"act={action_names[action]:7s}"
+                )
+                sys.stdout.flush()
+
+                time.sleep(delay)
+
+                if steps > 1500:
+                    print("\n Episode exceeded 1500 steps — possible hovering")
+                    break
+
+            # Episode summary
+            print("\n\nEpisode summary:")
+            print(f"  Steps: {steps}")
+            print(f"  Total reward: {total_reward:.2f}")
+            print(f"  Terminated: {done}, Truncated: {truncated}")
+
+            print("  Action distribution:")
+            for a, name in action_names.items():
+                pct = (action_counts[a] / steps) * 100 if steps > 0 else 0
+                print(f"    {name:7s}: {pct:5.1f}%")
+
+            # Episode diagnosis
+            print("\n  Diagnosis:")
+            if total_reward > 200:
+                print("Successful landing")
+            elif total_reward > 100:
+                print("Good performance")
+            elif total_reward > 0:
+                print("Partial success")
+            elif total_reward < -100:
+                print("Crash")
+            else:
+                print("Mediocre / hovering")
+
+            if truncated and not done:
+                print("Timeout — agent did not finish landing")
+
+            time.sleep(1)
+
+    except KeyboardInterrupt:
+        print("\nInterrupted by user")
 
     env.close()
-    print("\nDone watching!")
+    print("\nDone.")
 
 
 if __name__ == "__main__":
-    # Resolve project root
     script_dir = os.path.dirname(os.path.abspath(__file__))
     project_root = (
         script_dir
@@ -60,29 +115,40 @@ if __name__ == "__main__":
     )
 
     print("=" * 60)
-    print("LUNARLANDER AGENT VISUALIZER")
+    print("LUNARLANDER MAIN DIAGNOSTIC UI")
     print("=" * 60)
-    print("Select a trained agent to watch:\n")
+    print("\nSelect agent type:")
 
-    print("1. Baseline DQN (best trial)")
-    print("2. Custom Reward DQN (best trial)")
-    print("3. PPO Extension (best trial)")
+    print("1. Baseline DQN")
+    print("2. Custom Reward DQN")
+    print("3. PPO Extension")
     print()
 
-    choice = input("Enter choice [1-3] (default: 1): ").strip() or "1"
+    agent_choice = input("Enter choice [1–3] (default: 2): ").strip() or "2"
+
+    print("\nSelect trial:")
+    print("1. Trial 1")
+    print("2. Trial 2")
+    print("3. Trial 3")
+    print()
+
+    trial_choice = input("Enter trial [1–3] (default: 3): ").strip() or "3"
 
     model_paths = {
-        "1": os.path.join(project_root, "results/baseline/DQN_trial3"),
-        "2": os.path.join(project_root, "results/custom/DQN_custom_trial3"),
-        "3": os.path.join(project_root, "results/extension/PPO_extension_trial1"),
+        "1": os.path.join(project_root, f"results/baseline/DQN_trial{trial_choice}"),
+        "2": os.path.join(project_root, f"results/custom/DQN_custom_trial{trial_choice}"),
+        "3": os.path.join(project_root, f"results/extension/PPO_extension_trial{trial_choice}"),
     }
 
-    model_path = model_paths.get(choice, model_paths["1"])
+    model_path = model_paths.get(agent_choice)
 
     if not os.path.exists(f"{model_path}.zip"):
-        print(f"\nError: Model not found at {model_path}.zip")
-        print("Make sure the model has been trained first.")
+        print(f"\nModel not found: {model_path}.zip")
     else:
-        episodes = int(input("How many episodes to watch? (default 5): ").strip() or "5")
-        print(f"\nLoading model from: {model_path}\n")
-        watch_agent(model_path, episodes=episodes)
+        episodes = int(input("\nNumber of episodes to run (default: 3): ").strip() or "3")
+        speed = input("Playback speed: slow / normal / fast (default: normal): ").strip().lower() or "normal"
+
+        delay_map = {"slow": 0.05, "normal": 0.02, "fast": 0.0}
+        delay = delay_map.get(speed, 0.02)
+
+        diagnose_agent(model_path, episodes=episodes, delay=delay)
