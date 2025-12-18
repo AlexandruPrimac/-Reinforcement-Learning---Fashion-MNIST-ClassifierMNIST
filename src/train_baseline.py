@@ -1,26 +1,58 @@
-from stable_baselines3 import PPO, DQN, A2C, SAC
-import gymnasium as gym
-from utils import load_config, ensure_dir
-from stable_baselines3.common.callbacks import CheckpointCallback
+"""
+train_baseline.py
+
+Purpose:
+--------
+Train a baseline Deep Reinforcement Learning (DRL) agent on the LunarLander
+environment using the DEFAULT reward function provided by Gymnasium.
+
+This script:
+- Uses Stable-Baselines3 algorithms (PPO, DQN, A2C, SAC)
+- Runs multiple independent trials for robustness
+- Logs training metrics with TensorBoard
+- Saves checkpoints and final models for later evaluation
+
+This baseline serves as the reference point for:
+- Custom reward training
+- Algorithm / extension comparisons
+"""
+
 import os
+
+import gymnasium as gym
+from stable_baselines3 import PPO, DQN, A2C, SAC
+from stable_baselines3.common.callbacks import CheckpointCallback
+
+from utils import load_config, ensure_dir
 
 
 def train_baseline(cfg_path="config/config_baseline.yaml"):
     """
-    Train a baseline DRL agent using the default reward function.
-    Runs multiple trials for robustness.
-    """
-    # Get the project root directory (parent of src if we're in src/)
+       Train a baseline DRL agent using the default environment reward.
+
+       Why this function exists:
+       --------------------------
+       - The project requires a baseline agent trained with the default reward
+       - Multiple runs are required to account for randomness in RL
+       - All future experiments are compared against this baseline
+
+       Args:
+           cfg_path (str): Path to the YAML configuration file containing
+                           algorithm choice, environment name, timesteps,
+                           number of trials, and logging settings.
+       """
+
+    # Get the project root directory
     script_dir = os.path.dirname(os.path.abspath(__file__))
     project_root = script_dir if os.path.exists(os.path.join(script_dir, 'config')) else os.path.dirname(script_dir)
 
-    # Make config path absolute
+    # Make config path absolute to avoid path issues
     if not os.path.isabs(cfg_path):
         cfg_path = os.path.join(project_root, cfg_path)
 
     cfg = load_config(cfg_path)
 
-    # Map algorithm names to classes
+    # This dictionary converts those strings into actual Python classes.
     algo_map = {
         "DQN": DQN,
         "PPO": PPO,
@@ -28,7 +60,7 @@ def train_baseline(cfg_path="config/config_baseline.yaml"):
         "SAC": SAC
     }
 
-    # Get the algorithm class
+    # Select the algorithm specified in the config
     algo_class = algo_map.get(cfg['algorithm'])
     if algo_class is None:
         raise ValueError(f"Algorithm {cfg['algorithm']} not supported. Choose from {list(algo_map.keys())}")
@@ -37,6 +69,8 @@ def train_baseline(cfg_path="config/config_baseline.yaml"):
     print(f"Total timesteps per trial: {cfg['timesteps']}")
     print(f"Project root: {project_root}")
 
+    # Run multiple independent training trials
+    # Running multiple trials ensures more reliable conclusions.
     for trial in range(cfg['num_trials']):
         print(f"\n{'=' * 60}")
         print(f"Starting Trial {trial + 1}/{cfg['num_trials']}")
@@ -50,11 +84,13 @@ def train_baseline(cfg_path="config/config_baseline.yaml"):
         checkpoint_dir = os.path.join(project_root, f"logs/baseline/{cfg['algorithm']}_trial{trial + 1}/checkpoints/")
         results_dir = os.path.join(project_root, "results/baseline/")
 
+        # Ensure directories exist
         ensure_dir(log_dir)
         ensure_dir(checkpoint_dir)
         ensure_dir(results_dir)
 
         # Initialize the model
+        # MlpPolicy: neural network policy
         model = algo_class(
             "MlpPolicy",
             env,
