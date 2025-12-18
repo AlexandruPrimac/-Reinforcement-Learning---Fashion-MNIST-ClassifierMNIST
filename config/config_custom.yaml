@@ -1,6 +1,6 @@
 environment: "LunarLander-v3"
 algorithm: "DQN"
-timesteps: 650000
+timesteps: 1000000
 checkpoint_freq: 10000
 num_trials: 3
 
