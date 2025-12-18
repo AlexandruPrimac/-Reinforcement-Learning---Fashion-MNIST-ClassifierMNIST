@@ -7,7 +7,7 @@ Train a Deep Reinforcement Learning (DRL) agent on the LunarLander environment
 using a CUSTOM reward function implemented via a Gymnasium RewardWrapper.
 
 This script:
-- Wraps the environment with a custom300k reward function
+- Wraps the environment with a custom reward function
 - Uses the same algorithm as the baseline (for fair comparison)
 - Runs multiple independent trials
 - Logs training with TensorBoard
@@ -27,11 +27,11 @@ import os
 
 def train_custom(cfg_path="config/config_custom.yaml"):
     """
-    Train a DRL agent using a custom300k-shaped reward.
+    Train a DRL agent using a custom-shaped reward.
 
     Why this function exists:
     --------------------------
-    - The project requires designing and implementing a custom300k reward function
+    - The project requires designing and implementing a custom reward function
     - The same DRL algorithm must be retrained using this reward
     - Multiple runs are required for robustness and fair comparison
 
@@ -78,14 +78,14 @@ def train_custom(cfg_path="config/config_custom.yaml"):
         print(f"{'=' * 60}\n")
 
         # First create the base Gymnasium environment,
-        # then wrap it with the custom300k reward logic.
+        # then wrap it with the custom reward logic.
         base_env = gym.make(cfg['environment'])
         env = CustomRewardWrapper(base_env, cfg)
 
         # Create directories for this trial (relative to project root)
-        log_dir = os.path.join(project_root, f"logs/custom300k/{cfg['algorithm']}_trial{trial + 1}/")
-        checkpoint_dir = os.path.join(project_root, f"logs/custom300k/{cfg['algorithm']}_trial{trial + 1}/checkpoints/")
-        results_dir = os.path.join(project_root, "results/custom300k/")
+        log_dir = os.path.join(project_root, f"logs/custom/{cfg['algorithm']}_trial{trial + 1}/")
+        checkpoint_dir = os.path.join(project_root, f"logs/custom/{cfg['algorithm']}_trial{trial + 1}/checkpoints/")
+        results_dir = os.path.join(project_root, "results/custom/")
 
         ensure_dir(log_dir)
         ensure_dir(checkpoint_dir)
@@ -135,7 +135,7 @@ def train_custom(cfg_path="config/config_custom.yaml"):
     print(f"Custom reward training completed for all {cfg['num_trials']} trials!")
     print(f"{'=' * 60}")
     print(f"\nTo view training curves, run:")
-    print(f"tensorboard --logdir {os.path.join(project_root, 'logs/custom300k/')}")
+    print(f"tensorboard --logdir {os.path.join(project_root, 'logs/custom/')}")
 
 
 if __name__ == '__main__':

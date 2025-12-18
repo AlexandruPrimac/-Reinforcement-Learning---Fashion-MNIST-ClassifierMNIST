@@ -7,7 +7,7 @@ Train a Deep Reinforcement Learning (DRL) agent using a DIFFERENT algorithm
 than the baseline, while keeping the CUSTOM reward function.
 
 This script implements the "extension" part of the project, where we:
-- Keep the same environment and custom300k reward
+- Keep the same environment and custom reward
 - Change the DRL algorithm (e.g., DQN → PPO)
 - Run multiple trials for robustness
 - Compare performance against the baseline algorithm
@@ -26,7 +26,7 @@ import os
 
 def train_extension(cfg_path="config/config_extension.yaml"):
     """
-    Train a different DRL algorithm with custom300k reward function.
+    Train a different DRL algorithm with custom reward function.
     This compares a different algorithm (e.g., PPO) with the baseline algorithm (e.g., DQN).
     Runs multiple trials for robustness.
     """
@@ -64,7 +64,7 @@ def train_extension(cfg_path="config/config_extension.yaml"):
         print(f"Starting Trial {trial + 1}/{cfg['num_trials']}")
         print(f"{'=' * 60}\n")
 
-        # Create environment with custom300k reward wrapper
+        # Create environment with custom reward wrapper
         base_env = gym.make(cfg['environment'])
         env = CustomRewardWrapper(base_env, cfg)
 

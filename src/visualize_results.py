@@ -1,13 +1,11 @@
 import os
-
 import matplotlib.pyplot as plt
-
 from utils import load_tb_scalar_runs, aggregate_runs_on_common_steps
 
 
-def plot_group(project_root, group_name, experiments, tag="rollout/ep_rew_mean", show_std=True):
+def plot_group(project_root, title, experiments, tag="rollout/ep_rew_mean"):
     """
-    Plot one figure comparing multiple experiments.
+    Plot one figure comparing multiple experiments (mean ± std).
 
     experiments: dict[str, str] mapping label -> log subfolder
     """
@@ -24,11 +22,9 @@ def plot_group(project_root, group_name, experiments, tag="rollout/ep_rew_mean",
 
         steps, mean, std = agg
         plt.plot(steps, mean, label=label)
+        plt.fill_between(steps, mean - std, mean + std, alpha=0.2)
 
-        if show_std:
-            plt.fill_between(steps, mean - std, mean + std, alpha=0.2)
-
-    plt.title(group_name)
+    plt.title(title)
     plt.xlabel("Timesteps")
     plt.ylabel("Mean Episode Reward")
     plt.legend()
@@ -38,42 +34,24 @@ def plot_group(project_root, group_name, experiments, tag="rollout/ep_rew_mean",
 
 
 def plot_all(project_root):
-    # ---------- MAIN REPORT FIGURES ----------
-
-    # Figure 1: Baseline vs Custom (v1)
+    # Figure 1: Baseline vs Custom Reward (v1)
     plot_group(
         project_root,
         "Baseline vs Custom Reward (v1)",
         {
-            "Baseline": "logs/baseline/",
-            "Custom v1": "logs/custom300k/",
-        },
-        show_std=True
+            "Baseline (DQN)": "logs/baseline/",
+            "Custom Reward (DQN)": "logs/custom/",
+        }
     )
 
-    # Figure 2: Custom (v1) vs Extension (PPO)
+    # Figure 2: Custom Reward vs Extension
     plot_group(
         project_root,
-        "Custom Reward (v1): DQN vs PPO",
+        "Custom Reward: DQN vs PPO",
         {
-            "Custom v1 (DQN)": "logs/custom300k/",
+            "Custom Reward (DQN)": "logs/custom/",
             "Extension (PPO)": "logs/extension/",
-        },
-        show_std=True
-    )
-
-    # ---------- OPTIONAL / APPENDIX ----------
-
-    # Figure 3: Reward variants comparison (mean only)
-    plot_group(
-        project_root,
-        "Reward Variants Comparison (v1 vs v2 vs v3)",
-        {
-            "Custom v1": "logs/custom300k/",
-            "Custom v2": "logs/custom_v2/",
-            "Custom v3": "logs/custom_v3/",
-        },
-        show_std=False  # cleaner, less clutter
+        }
     )
 
 
