@@ -1,3 +1,21 @@
+"""
+train_extension.py
+
+Purpose:
+--------
+Train a Deep Reinforcement Learning (DRL) agent using a DIFFERENT algorithm
+than the baseline, while keeping the CUSTOM reward function.
+
+This script implements the "extension" part of the project, where we:
+- Keep the same environment and custom reward
+- Change the DRL algorithm (e.g., DQN → PPO)
+- Run multiple trials for robustness
+- Compare performance against the baseline algorithm
+
+This allows us to study the impact of algorithm choice on learning behavior
+under the same reward structure.
+"""
+
 from custom_env_wrapper import CustomRewardWrapper
 from utils import load_config, ensure_dir
 import gymnasium as gym

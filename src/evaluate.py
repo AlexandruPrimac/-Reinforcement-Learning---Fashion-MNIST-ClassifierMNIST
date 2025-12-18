@@ -172,12 +172,12 @@ if __name__ == '__main__':
     # Example usage - evaluate baseline models
     print("BASELINE EVALUATION")
     baseline_path = os.path.join(project_root, "results/baseline/DQN_trial")
-    evaluate_all_trials(baseline_path, "LunarLander-v2", num_trials=3, episodes_per_trial=10)
+    evaluate_all_trials(baseline_path, "LunarLander-v3", num_trials=3, episodes_per_trial=10)
 
     print("\n\nCUSTOM REWARD EVALUATION")
     custom_path = os.path.join(project_root, "results/custom/DQN_custom_trial")
-    evaluate_all_trials(custom_path, "LunarLander-v2", num_trials=3, episodes_per_trial=10)
+    evaluate_all_trials(custom_path, "LunarLander-v3", num_trials=3, episodes_per_trial=10)
 
     print("\n\nEXTENSION EVALUATION")
     extension_path = os.path.join(project_root, "results/extension/PPO_extension_trial")
-    evaluate_all_trials(extension_path, "LunarLander-v2", num_trials=3, episodes_per_trial=10)
+    evaluate_all_trials(extension_path, "LunarLander-v3", num_trials=3, episodes_per_trial=10)
