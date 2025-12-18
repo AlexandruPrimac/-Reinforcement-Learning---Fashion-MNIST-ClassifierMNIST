@@ -2,6 +2,25 @@ import gymnasium as gym
 
 
 class CustomRewardWrapper(gym.Wrapper):
+    """
+       Custom reward wrapper for the LunarLander environment.
+
+       This wrapper augments the default environment reward with additional
+       shaping terms to encourage more stable, efficient, and precise landings.
+       The environment dynamics and transitions remain unchanged; only the
+       reward signal is modified.
+
+       The custom reward is designed to:
+         - Penalize unstable behavior (large tilt and angular velocity)
+         - Discourage hovering by applying a small per-step penalty
+         - Encourage centered descent toward the landing pad
+         - Strongly reward successful landings
+         - Penalize crashes
+
+       All reward components are controlled via a YAML configuration file.
+       Setting a weight to zero disables the corresponding shaping term, allowing
+       easy experimentation without changing code.
+       """
     def __init__(self, env: gym.Env, cfg: dict):
         super().__init__(env)
         # Get the weights dictionary from the config

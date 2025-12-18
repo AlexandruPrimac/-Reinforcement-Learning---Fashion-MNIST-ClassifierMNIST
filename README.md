@@ -25,21 +25,18 @@ pip install -r requirements.txt
 Data6-RL-MoonLanding/
 │
 ├─ src/
-│  ├─ train_baseline.py
-│  ├─ train_custom_reward.py
-│  ├─ train_custom_v2.py
-│  ├─ train_custom_v3.py
-│  ├─ train_extension.py
 │  ├─ custom_env_wrapper.py
 │  ├─ evaluate.py
+│  ├─ train_baseline.py
+│  ├─ train_custom_reward.py
+│  ├─ train_extension.py
+│  ├─ ui.py
 │  ├─ visualize_results.py
 │  └─ utils.py
 │
 ├─ config/
 │  ├─ config_baseline.yaml
 │  ├─ config_custom.yaml
-│  ├─ config_custom_v2.yaml
-│  ├─ config_custom_v3.yaml
 │  └─ config_extension.yaml
 │
 ├─ logs/
@@ -57,13 +54,13 @@ Trains a DQN agent using the default LunarLander-v3 reward.
 python src/train_baseline.py
 ```
 
-- Runs 3 independent trials (300k timesteps each)
+- Runs 3 independent trials (1,000,000 timesteps each)
 
 - Saves TensorBoard logs to logs/baseline/
 
 - Saves trained models to results/baseline/
 
-## 3.2 Custom Reward Training (Main Version – v1)
+## 3.2 Custom Reward Training
 
 Trains a DQN agent using the primary custom reward function.
 
@@ -77,28 +74,11 @@ python src/train_custom_reward.py
 
 - Models saved in results/custom/
 
-## 3.3 Custom Reward Variants (v2 and v3)
-
-To analyze the effect of reward shaping strength, two additional variants are provided.
-
-Custom Reward v2 (lighter shaping):
-
-```bash
-python src/train_custom_v2.py
-```
-
-
-Custom Reward v3 (stability-focused shaping):
-
-```bash
-python src/train_custom_v3.py
-```
-
 Logs and models are stored in separate folders to keep experiments isolated.
 
-## 3.4 Extension Experiment (Algorithm Comparison)
+## 3.3 Extension Experiment (Algorithm Comparison)
 
-Trains a PPO agent using the same custom reward function (v1).
+Trains a PPO agent using the same custom reward function.
 
 ```bash
 python src/train_extension.py
@@ -149,8 +129,6 @@ Plots mean ± standard deviation training curves for:
 - Baseline vs custom reward
 
 - Custom reward vs extension
-
-- Reward variants (v1, v2, v3)
 
 ## 6. Notes
 
