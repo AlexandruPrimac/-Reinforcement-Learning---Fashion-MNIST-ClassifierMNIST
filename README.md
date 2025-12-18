@@ -1,93 +1,157 @@
-# Data AI 2025 Reinforcement Learning
+# Reinforcement Learning Project - Moon Landing
+## Team 1:
+### - Alexandru Primac
+### - Tanguy Geraedts
 
 
+This project investigates how **reward shaping** and **algorithm selection** influence the performance of Deep Reinforcement Learning (DRL) agents. Using the `LunarLander-v3` environment, we compare the default gymnasium rewards against custom-engineered functions across multiple DRL architectures.
 
-## Getting started
+---
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Requirements
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+* **Python Version:** 3.10 (Recommended)
+* **Environment:** LunarLander-v3 (Box2D)
 
-## Add your files
+### Installation
+Install all dependencies using the provided requirements file:
 
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
+```bash
+pip install -r requirements.txt
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/tanguy.geraedts/data-ai-2025-reinforcement-learning.git
-git branch -M main
-git push -uf origin main
+
+## Project Structure
+```
+Data6-RL-MoonLanding/
+│
+├─ src/
+│  ├─ train_baseline.py
+│  ├─ train_custom_reward.py
+│  ├─ train_custom_v2.py
+│  ├─ train_custom_v3.py
+│  ├─ train_extension.py
+│  ├─ custom_env_wrapper.py
+│  ├─ evaluate.py
+│  ├─ visualize_results.py
+│  └─ utils.py
+│
+├─ config/
+│  ├─ config_baseline.yaml
+│  ├─ config_custom.yaml
+│  ├─ config_custom_v2.yaml
+│  ├─ config_custom_v3.yaml
+│  └─ config_extension.yaml
+│
+├─ logs/
+├─ results/
+└─ README.md
 ```
 
-## Integrate with your tools
+## Training the Agents
 
-* [Set up project integrations](https://gitlab.com/tanguy.geraedts/data-ai-2025-reinforcement-learning/-/settings/integrations)
+### 3.1 Baseline Training (Default Reward)
 
-## Collaborate with your team
+Trains a DQN agent using the default LunarLander-v3 reward.
 
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+```bash
+python src/train_baseline.py
+```
 
-## Test and Deploy
+- Runs 3 independent trials (300k timesteps each)
 
-Use the built-in continuous integration in GitLab.
+- Saves TensorBoard logs to logs/baseline/
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+- Saves trained models to results/baseline/
 
-***
+## 3.2 Custom Reward Training (Main Version – v1)
 
-# Editing this README
+Trains a DQN agent using the primary custom reward function.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+```bash
+python src/train_custom_reward.py
+```
 
-## Suggestions for a good README
+- Uses reward shaping focused on stability and smooth landings
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+- Logs stored in logs/custom/
 
-## Name
-Choose a self-explaining name for your project.
+- Models saved in results/custom/
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+## 3.3 Custom Reward Variants (v2 and v3)
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+To analyze the effect of reward shaping strength, two additional variants are provided.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Custom Reward v2 (lighter shaping):
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+```bash
+python src/train_custom_v2.py
+```
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+Custom Reward v3 (stability-focused shaping):
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+```bash
+python src/train_custom_v3.py
+```
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+Logs and models are stored in separate folders to keep experiments isolated.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+## 3.4 Extension Experiment (Algorithm Comparison)
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+Trains a PPO agent using the same custom reward function (v1).
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+```bash
+python src/train_extension.py
+```
 
-## License
-For open source projects, say how it is licensed.
+This experiment compares algorithm choice (DQN vs PPO) under identical reward conditions.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## 4. Evaluation
+
+After training, evaluate all trained agents deterministically:
+
+```bash
+python src/evaluate.py
+```
+
+This script:
+
+- Evaluates each trained model over multiple episodes
+
+- Aggregates results across trials
+
+Computes metrics such as:
+
+- Mean reward
+
+- Success rate
+
+- Crash rate
+
+Saves results as JSON files in the results/ directory
+
+## 5. Visualizing Training Curves
+
+To visualize training performance and compare experiments:
+
+```bash
+python src/visualize_results.py
+```
+
+This script:
+
+- Reads TensorBoard logs
+
+- Aggregates results across trials
+
+Plots mean ± standard deviation training curves for:
+
+- Baseline vs custom reward
+
+- Custom reward vs extension
+
+- Reward variants (v1, v2, v3)
+
+## 6. Notes
+
+Training is performed on CPU by default, which is sufficient for this environment.
