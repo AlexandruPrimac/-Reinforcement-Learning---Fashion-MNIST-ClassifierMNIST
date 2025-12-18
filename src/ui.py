@@ -69,7 +69,7 @@ if __name__ == "__main__":
     print("\nAvailable models to watch:\n")
     print("1. Baseline DQN (trial 1) - Best performer (~998)")
     print("2. Custom Reward DQN (trial 1)")
-    print("3. Custom v2 DQN (trial 3) - Best custom attempt (~949)")
+    print("3. Custom v2 DQN (trial 3) - Best custom300k attempt (~949)")
     print("4. Custom v3 DQN (trial 1)")
     print("5. PPO Extension (trial 1)")
     print()
@@ -78,7 +78,7 @@ if __name__ == "__main__":
 
     model_paths = {
         "1": os.path.join(project_root, "results/baseline/DQN_trial1"),
-        "2": os.path.join(project_root, "results/custom/DQN_custom_trial1"),
+        "2": os.path.join(project_root, "results/custom300k/DQN_custom_trial1"),
         "3": os.path.join(project_root, "results/custom_v2/DQN_custom_v2_trial3"),
         "4": os.path.join(project_root, "results/custom_v3/DQN_custom_v3_trial1"),
         "5": os.path.join(project_root, "results/extension/PPO_extension_trial1"),

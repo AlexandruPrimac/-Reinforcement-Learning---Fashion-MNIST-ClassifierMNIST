@@ -7,7 +7,7 @@ import os
 
 
 def train_custom_v3(cfg_path="config/config_custom_v3.yaml"):
-    """Train DQN with custom reward v3 (minimal modifications - stability focus)."""
+    """Train DQN with custom300k reward v3 (minimal modifications - stability focus)."""
     script_dir = os.path.dirname(os.path.abspath(__file__))
     project_root = script_dir if os.path.exists(os.path.join(script_dir, 'config')) else os.path.dirname(script_dir)
 

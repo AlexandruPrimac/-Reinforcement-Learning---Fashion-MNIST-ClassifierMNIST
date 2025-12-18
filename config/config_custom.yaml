@@ -1,11 +1,12 @@
 environment: "LunarLander-v3"
 algorithm: "DQN"
-timesteps: 300000
+timesteps: 650000
 checkpoint_freq: 10000
 num_trials: 3
 
 reward_weights:
-  landing_bonus: 100
-  crash_penalty: -100
-  fuel_penalty: -0.3
-  stability_bonus: 0.5
+  angle_weight: 1.0        # Penalty for tilting
+  stability_bonus: 0.5     # Penalty for spinning
+  center_bonus: 2.0        # Bonus for being centered (only when descending!)
+  landing_bonus: 200.0     # Big bonus for successful landing
+  crash_penalty: -100.0    # Penalty for crashing

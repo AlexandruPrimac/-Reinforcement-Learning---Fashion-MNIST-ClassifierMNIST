@@ -175,7 +175,7 @@ if __name__ == '__main__':
     evaluate_all_trials(baseline_path, "LunarLander-v3", num_trials=3, episodes_per_trial=10)
 
     print("\n\nCUSTOM REWARD EVALUATION")
-    custom_path = os.path.join(project_root, "results/custom/DQN_custom_trial")
+    custom_path = os.path.join(project_root, "results/custom300k/DQN_custom_trial")
     evaluate_all_trials(custom_path, "LunarLander-v3", num_trials=3, episodes_per_trial=10)
 
     print("\n\nEXTENSION EVALUATION")

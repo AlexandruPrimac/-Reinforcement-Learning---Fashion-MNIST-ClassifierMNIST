@@ -46,7 +46,7 @@ def plot_all(project_root):
         "Baseline vs Custom Reward (v1)",
         {
             "Baseline": "logs/baseline/",
-            "Custom v1": "logs/custom/",
+            "Custom v1": "logs/custom300k/",
         },
         show_std=True
     )
@@ -56,7 +56,7 @@ def plot_all(project_root):
         project_root,
         "Custom Reward (v1): DQN vs PPO",
         {
-            "Custom v1 (DQN)": "logs/custom/",
+            "Custom v1 (DQN)": "logs/custom300k/",
             "Extension (PPO)": "logs/extension/",
         },
         show_std=True
@@ -69,7 +69,7 @@ def plot_all(project_root):
         project_root,
         "Reward Variants Comparison (v1 vs v2 vs v3)",
         {
-            "Custom v1": "logs/custom/",
+            "Custom v1": "logs/custom300k/",
             "Custom v2": "logs/custom_v2/",
             "Custom v3": "logs/custom_v3/",
         },
